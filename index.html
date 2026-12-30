@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticky Wall | To-do App</title>
+
+    <!-- Lexend font required by the assignment -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/script.js" defer></script>
+</head>
+<body>
+    <main class="app-panel">
+        <aside class="sidebar">
+            <div class="sidebar-heading">
+                <h2>Menu</h2>
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </div>
+
+            <label class="search-box" for="searchInput">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="searchInput" type="search" placeholder="Search notes..." autocomplete="off">
+            </label>
+
+            <p class="menu-label">TASKS</p>
+            <nav class="filter-menu" aria-label="To-do filters">
+                <button class="filter-button active" type="button" data-filter="all">
+                    <span><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> Sticky Wall</span>
+                    <span class="count-badge" id="allCount">0</span>
+                </button>
+                <button class="filter-button" type="button" data-filter="pending">
+                    <span><i class="fa-regular fa-circle" aria-hidden="true"></i> Pending</span>
+                    <span class="count-badge" id="pendingCount">0</span>
+                </button>
+                <button class="filter-button" type="button" data-filter="completed">
+                    <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Completed</span>
+                    <span class="count-badge" id="completedCount">0</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-section">
+                <p class="menu-label">LISTS</p>
+                <div class="static-menu-item"><span class="list-dot personal"></span> Personal <span class="small-count">1</span></div>
+                <div class="static-menu-item"><span class="list-dot work"></span> Work <span class="small-count">3</span></div>
+                <div class="static-menu-item"><span class="list-dot list-one"></span> List 1 <span class="small-count">2</span></div>
+                <div class="static-menu-item"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add New List</div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="menu-label">TAGS</p>
+                <div class="tag-row">
+                    <span class="tag tag-blue">Tag 1</span>
+                    <span class="tag tag-pink">Tag 2</span>
+                    <span class="tag tag-add">+ Add Tag</span>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="static-menu-item"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</div>
+                <div class="static-menu-item"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Sign out</div>
+            </div>
+        </aside>
+
+        <section class="main-content">
+            <header class="main-header">
+                <div>
+                    <p class="eyebrow">YOUR TASK SPACE</p>
+                    <h1>Sticky Wall</h1>
+                    <p class="subtitle">A little progress each day adds up to big results.</p>
+                </div>
+                <div class="header-date" id="todayDate"></div>
+            </header>
+
+            <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+            <div id="notesGrid" class="notes-grid" aria-live="polite">
+                <p class="loading-message">Loading...</p>
+            </div>
+
+            <button id="loadMoreButton" class="load-more-button" type="button" hidden>Load more notes</button>
+        </section>
+    </main>
+
+    <!-- Add to-do dialog -->
+    <div id="modalBackdrop" class="modal-backdrop" hidden>
+        <section class="todo-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button id="closeModalButton" class="close-modal" type="button" aria-label="Close form">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <p class="eyebrow">NEW NOTE</p>
+            <h2 id="modalTitle">Add a to-do</h2>
+            <form id="addTodoForm">
+                <label for="todoInput">What do you need to do?</label>
+                <textarea id="todoInput" rows="4" maxlength="180" placeholder="Write your task here..." required></textarea>
+                <p id="formMessage" class="form-message" role="alert"></p>
+                <button class="primary-button" type="submit">Add note</button>
+            </form>
+        </section>
+    </div>
+</body>
+</html>
